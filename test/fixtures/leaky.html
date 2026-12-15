@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Leaky shop</title></head>
+<body>
+<h1>A shop that ignores Reject</h1>
+<div id="banner">
+  <p>We value your privacy.</p>
+  <button>Accept all</button>
+  <button id="no">Reject All</button>
+</div>
+<script>
+  // Analytics loads before the visitor chooses anything.
+  new Image().src = 'https://www.google-analytics.com/g/collect?v=2&tid=G-TEST';
+  // A Consent Mode ping with storage denied: reported, but not counted.
+  new Image().src = 'https://www.google-analytics.com/g/collect?v=2&gcs=G100';
+  document.getElementById('no').onclick = () => {
+    document.getElementById('banner').hidden = true;
+    // The ad pixel fires anyway.
+    new Image().src = 'https://www.facebook.com/tr/?id=123&ev=PageView';
+    document.cookie = '_fbp=fb.1.123.456; path=/';
+  };
+</script>
+</body>
+</html>

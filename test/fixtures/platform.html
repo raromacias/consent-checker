@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Shop using a consent platform</title></head>
+<body>
+<h1>Uses a known consent platform's markup</h1>
+<div id="onetrust-banner-sdk">
+  <button id="onetrust-accept-btn-handler">I agree</button>
+  <button id="onetrust-reject-all-handler">Nope</button>
+</div>
+<script>
+  document.getElementById('onetrust-reject-all-handler').onclick = (e) => {
+    e.target.parentElement.remove();
+  };
+</script>
+</body>
+</html>

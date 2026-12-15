@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Respectful shop</title></head>
+<body>
+<h1>A shop that honors Reject</h1>
+<div id="banner" hidden>
+  <p>We use cookies.</p>
+  <button id="accept">Accept all</button>
+  <button id="reject">Reject all</button>
+</div>
+<script>
+  const choice = document.cookie.match(/consent=(\w+)/)?.[1];
+  function loadTrackers() {
+    new Image().src = 'https://www.google-analytics.com/g/collect?v=2&tid=G-TEST';
+    document.cookie = '_ga=GA1.1.123.456; path=/';
+  }
+  if (choice === 'accepted') loadTrackers();
+  if (!choice) document.getElementById('banner').hidden = false;
+  document.getElementById('accept').onclick = () => {
+    document.cookie = 'consent=accepted; path=/';
+    loadTrackers();
+  };
+  document.getElementById('reject').onclick = () => {
+    document.cookie = 'consent=rejected; path=/';
+    document.getElementById('banner').hidden = true;
+  };
+</script>
+</body>
+</html>

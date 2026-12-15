@@ -1,0 +1,23 @@
+{
+  "name": "consent-checker",
+  "version": "0.1.0",
+  "description": "Checks whether a website keeps tracking you after you click Reject on its cookie banner.",
+  "type": "module",
+  "bin": {
+    "consent-check": "bin/consent-check.js"
+  },
+  "main": "src/checker.js",
+  "scripts": {
+    "check": "node bin/consent-check.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.18"
+  },
+  "keywords": ["privacy", "gdpr", "ccpa", "cookies", "consent", "playwright", "trackers"],
+  "author": "Gerardo Macias",
+  "license": "MIT",
+  "dependencies": {
+    "playwright": "^1.66.0"
+  }
+}
