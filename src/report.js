@@ -4,6 +4,12 @@ const LABELS = {
   'after-reload': 'After reloading the page',
 };
 
+const LABELS_NO_CLICK = {
+  'before-choice': 'On first load',
+  'after-reject': 'A few seconds later (no Reject was clicked)',
+  'after-reload': 'After reloading the page (no choice was made)',
+};
+
 export function formatReport(result) {
   const lines = [];
   lines.push(`Consent check: ${result.url}`);
@@ -13,8 +19,11 @@ export function formatReport(result) {
   else lines.push('Reject button: not found (no banner, or one this tool does not recognize)');
   lines.push('');
 
+  // Without a Reject click, the later phases are just more time on the page
+  // and a plain reload, so label them that way instead of implying a choice.
+  const labels = result.reject?.clicked ? LABELS : LABELS_NO_CLICK;
   for (const [phase, trackers] of Object.entries(result.phases)) {
-    lines.push(`${LABELS[phase]}:`);
+    lines.push(`${labels[phase]}:`);
     if (!trackers.length) lines.push('  (no known trackers)');
     for (const t of trackers) {
       let note = '';
